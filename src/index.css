@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading overlay */
+.loading-fade-out {
+  animation: loadingFadeOut 350ms ease forwards;
+}
+@keyframes loadingFadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.loading-name .loading-char {
+  display: inline-block;
+  opacity: 0.1;
+  transform: translateY(8px) scale(0.98);
+  animation: loadingCharIn 600ms ease forwards;
+}
+@keyframes loadingCharIn {
+  40% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; }
+}
+
+/* New spinner */
+.loading-spinner {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+.spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.25), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(96,165,250,.25), transparent 60%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.08);
+  animation: ringSpin 1.6s linear infinite, ringPulse 1.6s ease-in-out infinite;
+}
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.spinner-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #22d3ee, #60a5fa);
+  box-shadow: 0 0 16px rgba(34,211,238,.6);
+  transform-origin: -22px center; /* orbit radius */
+  animation: dotOrbit 1.2s cubic-bezier(.4,.0,.2,1) infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes dotOrbit {
+  0% { transform: rotate(0deg) translateX(22px); opacity: .6; }
+  50% { opacity: 1; }
+  100% { transform: rotate(360deg) translateX(22px); opacity: .6; }
+}
+
+.loading-progress { /* legacy (not used now) */
+  animation: loadingProgress 1200ms ease-in-out infinite;
+}
+@keyframes loadingProgress {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(-10%); }
+  100% { transform: translateX(110%); }
+}
+
+.loading-dots::after {
+  content: '';
+  display: inline-block;
+  width: 1.5ch;
+  text-align: left;
+  animation: dots 1.2s steps(3, end) infinite;
+}
+@keyframes dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* Hide default cursor and ensure custom cursor works */
+* {
+  cursor: none !important;
+}
+
+/* Custom cursor styles for different elements */
+a, button, .btn-primary, .card, .nav-link, input, textarea, select {
+  cursor: none !important;
+}
+
+/* Ensure custom cursor is always visible */
+.custom-cursor {
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Reusable animation classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #22d3ee, #60a5fa, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.section {
+  @apply max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24;
+}
+
+/* Clean 2025 Portfolio Card */
+.card {
+  @apply bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  @apply border-cyan-400/20;
+  box-shadow: 0 8px 30px rgba(34, 211, 238, 0.1);
+  transform: translateY(-4px);
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 font-medium transition-all duration-300;
+  background: linear-gradient(135deg, #22d3ee, #60a5fa);
+  box-shadow: 0 2px 10px rgba(34, 211, 238, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(34, 211, 238, 0.3);
+}
+
+.nav-link {
+  @apply px-3 py-2 rounded-lg transition-all duration-300;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #22d3ee;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.nav-link:hover {
+  @apply text-cyan-400;
+}
+
+/* Profile Photo Specific Styling */
+.profile-photo {
+  object-fit: contain;
+  object-position: center;
+  transition: all 0.3s ease;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.profile-photo:hover {
+  transform: scale(1.02);
+}
+
+/* Photo container enhancements */
+.photo-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+}
+
+/* Simple 2025 Animations */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes subtle-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+  }
+}
+
+@keyframes smooth-fade-in {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentle-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Clean floating elements */
+.gentle-float {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+/* Subtle glow effect */
+.subtle-glow {
+  animation: subtle-glow 3s ease-in-out infinite;
+}
+
+/* Smooth fade in */
+.smooth-fade-in {
+  animation: smooth-fade-in 0.8s ease-out;
+}
+
+/* Gentle scale on hover */
+.gentle-scale {
+  transition: transform 0.3s ease;
+}
+
+.gentle-scale:hover {
+  animation: gentle-scale 1s ease-in-out infinite;
+}
+
+/* Clean hover effects */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Simple text reveal */
+.text-reveal {
+  overflow: hidden;
+  position: relative;
+}
+
+.text-reveal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  animation: text-reveal 1s ease-out forwards;
+}
+
+@keyframes text-reveal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+/* Clean section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.3), transparent);
+  margin: 2rem 0;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Curtain panels */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: linear-gradient(135deg, rgba(15,23,42,1), rgba(30,41,59,1));
+}
+.curtain-left {
+  left: 0;
+  transform-origin: left center;
+  animation: curtainLeft 1s cubic-bezier(.6,.01,.2,1) forwards;
+}
+.curtain-right {
+  right: 0;
+  transform-origin: right center;
+  animation: curtainRight 1s cubic-bezier(.6,.01,.2,1) forwards;
+}
+@keyframes curtainLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-102%); }
+}
+@keyframes curtainRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(102%); }
+}
+
+/* Rotating word animation for Hero heading */
+.rotating-word {
+  display: inline-block;
+  animation: rotateWord 600ms ease forwards;
+}
+@keyframes rotateWord {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  60% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; }
+}
+
+/* Rotating roles advanced effects */
+.role-container {
+  position: relative;
+  white-space: nowrap;
+}
+.role-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  animation: roleCharIn 500ms ease forwards;
+}
+@keyframes roleCharIn {
+  60% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; }
+}
+.gradient-sweep {
+  background-size: 200% 100%;
+  animation: gradientSweep 2s ease infinite;
+}
+@keyframes gradientSweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.role-caret {
+  display: inline-block;
+  margin-left: 6px;
+  color: #22d3ee;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
